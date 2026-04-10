@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>体彩福彩随机选号器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        h1 {
+            color: #e74c3c;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+        
+        .lottery-type {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+        
+        .type-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 160px;
+            text-align: center;
+        }
+        
+        .type-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .type-btn.active {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        
+        .sport-btn {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .welfare-btn {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .game-selector {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .game-selector label {
+            font-size: 18px;
+            font-weight: bold;
+            margin-right: 15px;
+            color: #2c3e50;
+        }
+        
+        .game-selector select {
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            background-color: white;
+            min-width: 200px;
+        }
+        
+        .generate-btn {
+            display: block;
+            margin: 0 auto 30px;
+            padding: 15px 40px;
+            background: linear-gradient(to right, #3498db, #2ecc71);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .generate-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+        }
+        
+        .result-container {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .result-title {
+            font-size: 20px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .result-title i {
+            margin-right: 10px;
+            font-size: 24px;
+        }
+        
+        .numbers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .number-ball {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .red-ball {
+            background: linear-gradient(145deg, #e74c3c, #c0392b);
+        }
+        
+        .blue-ball {
+            background: linear-gradient(145deg, #3498db, #2980b9);
+        }
+        
+        .green-ball {
+            background: linear-gradient(145deg, #2ecc71, #27ae60);
+        }
+        
+        .yellow-ball {
+            background: linear-gradient(145deg, #f39c12, #e67e22);
+        }
+        
+        .three-digit {
+            font-size: 48px;
+            font-weight: bold;
+            text-align: center;
+            color: #2c3e50;
+            letter-spacing: 10px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .game-info {
+            background-color: #e8f4fc;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        
+        .history {
+            margin-top: 30px;
+        }
+        
+        .history h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .history-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .history-item {
+            background-color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+            font-size: 14px;
+            border-left: 3px solid #3498db;
+        }
+        
+        .clear-btn {
+            margin-top: 15px;
+            padding: 8px 15px;
+            background-color: #95a5a6;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .clear-btn:hover {
+            background-color: #7f8c8d;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .type-btn {
+                min-width: 140px;
+                padding: 10px 15px;
+            }
+            
+            .three-digit {
+                font-size: 36px;
+                letter-spacing: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎱 体彩福彩随机选号器</h1>
+            <p class="subtitle">随机生成体彩和福彩号码，仅供娱乐参考</p>
+        </header>
+        
+        <div class="lottery-type">
+            <button class="type-btn sport-btn active" id="sport-btn">体育彩票</button>
+            <button class="type-btn welfare-btn" id="welfare-btn">福利彩票</button>
+        </div>
+        
+        <div class="game-selector">
+            <label for="game-select">选择玩法：</label>
+            <select id="game-select">
+                <option value="dlt">超级大乐透 (前区35选5 + 后区12选2)</option>
+                <option value="pl3">排列三 (000-999选1个3位数)</option>
+                <option value="ssq" class="welfare-option">双色球 (红球33选6 + 蓝球16选1)</option>
+                <option value="fc3d" class="welfare-option">福彩3D (000-999选1个3位数)</option>
+            </select>
+        </div>
+        
+        <button class="generate-btn" id="generate-btn">随机生成号码</button>
+        
+        <div class="result-container">
+            <div class="result-title">
+                <span>🎯 生成的号码：</span>
+            </div>
+            <div id="result-area">
+                <!-- 结果将在这里显示 -->
+                <div class="game-info">
+                    请选择彩票类型和玩法，然后点击"随机生成号码"按钮
+                </div>
+            </div>
+        </div>
+        
+        <div class="history">
+            <h3>📜 生成历史</h3>
+            <div class="history-list" id="history-list">
+                <!-- 历史记录将在这里显示 -->
+            </div>
+            <button class="clear-btn" id="clear-history">清空历史记录</button>
+        </div>
+        
+        <footer>
+            <p>温馨提示：彩票有风险，投注需理性。本工具生成的号码仅供参考，不保证中奖。</p>
+            <p>根据中国体育彩票和福利彩票官方规则开发 [1,2,6,7](@ref)</p>
+        </footer>
+    </div>
+
+    <script>
+        // 当前选中的彩票类型
+        let currentType = 'sport';
+        // 历史记录数组
+        let history = [];
+        
+        // DOM元素
+        const sportBtn = document.getElementById('sport-btn');
+        const welfareBtn = document.getElementById('welfare-btn');
+        const gameSelect = document.getElementById('game-select');
+        const generateBtn = document.getElementById('generate-btn');
+        const resultArea = document.getElementById('result-area');
+        const historyList = document.getElementById('history-list');
+        const clearHistoryBtn = document.getElementById('clear-history');
+        
+        // 初始化页面
+        function initPage() {
+            // 设置默认选中体彩
+            updateGameOptions();
+            
+            // 绑定事件
+            sportBtn.addEventListener('click', () => switchLotteryType('sport'));
+            welfareBtn.addEventListener('click', () => switchLotteryType('welfare'));
+            generateBtn.addEventListener('click', generateNumbers);
+            clearHistoryBtn.addEventListener('click', clearHistory);
+            
+            // 从本地存储加载历史记录
+            loadHistory();
+        }
+        
+        // 切换彩票类型
+        function switchLotteryType(type) {
+            currentType = type;
+            
+            // 更新按钮状态
+            if (type === 'sport') {
+                sportBtn.classList.add('active');
+                welfareBtn.classList.remove('active');
+            } else {
+                welfareBtn.classList.add('active');
+                sportBtn.classList.remove('active');
+            }
+            
+            // 更新游戏选项
+            updateGameOptions();
+        }
+        
+        // 更新游戏选择下拉框
+        function updateGameOptions() {
+            const options = gameSelect.querySelectorAll('option');
+            
+            options.forEach(option => {
+                if (currentType === 'sport') {
+                    // 显示体彩选项，隐藏福彩选项
+                    if (option.classList.contains('welfare-option')) {
+                        option.style.display = 'none';
+                    } else {
+                        option.style.display = 'block';
+                    }
+                } else {
+                    // 显示福彩选项，隐藏体彩选项
+                    if (option.classList.contains('welfare-option')) {
+                        option.style.display = 'block';
+                    } else {
+                        option.style.display = 'none';
+                    }
+                }
+            });
+            
+            // 设置第一个可见选项为选中状态
+            const visibleOptions = Array.from(options).filter(option => 
+                option.style.display !== 'none'
+            );
+            if (visibleOptions.length > 0) {
+                gameSelect.value = visibleOptions[0].value;
+            }
+        }
+        
+        // 生成随机号码
+        function generateNumbers() {
+            const game = gameSelect.value;
+            let resultHTML = '';
+            let numbers = [];
+            let gameName = '';
+            let gameRules = '';
+            
+            switch(game) {
+                case 'dlt': // 超级大乐透
+                    gameName = '超级大乐透';
+                    gameRules = '前区从01-35中选5个号码，后区从01-12中选2个号码';
+                    
+                    // 生成前区5个不重复号码 (01-35)
+                    let frontNumbers = generateUniqueNumbers(1, 35, 5);
+                    // 生成后区2个不重复号码 (01-12)
+                    let backNumbers = generateUniqueNumbers(1, 12, 2);
+                    
+                    numbers = {front: frontNumbers, back: backNumbers};
+                    
+                    // 格式化显示
+                    resultHTML = `
+                        <div class="numbers">
+                            ${frontNumbers.map(num => 
+                                `<div class="number-ball red-ball">${num.toString().padStart(2, '0')}</div>`
+                            ).join('')}
+                        </div>
+                        <div style="text-align: center; margin: 10px 0; font-size: 20px;">+</div>
+                        <div class="numbers">
+                            ${backNumbers.map(num => 
+                                `<div class="number-ball blue-ball">${num.toString().padStart(2, '0')}</div>`
+                            ).join('')}
+                        </div>
+                    `;
+                    break;
+                    
+                case 'pl3': // 排列三
+                    gameName = '排列三';
+                    gameRules = '从000-999中随机选择一个3位数';
+                    
+                    // 生成3位数字 (000-999)
+                    let pl3Number = generateThreeDigit();
+                    numbers = pl3Number;
+                    
+                    resultHTML = `
+                        <div class="three-digit">${pl3Number}</div>
+                    `;
+                    break;
+                    
+                case 'ssq': // 双色球
+                    gameName = '双色球';
+                    gameRules = '红球从01-33中选6个号码，蓝球从01-16中选1个号码';
+                    
+                    // 生成红球6个不重复号码 (01-33)
+                    let redNumbers = generateUniqueNumbers(1, 33, 6);
+                    // 生成蓝球1个号码 (01-16)
+                    let blueNumber = generateUniqueNumbers(1, 16, 1)[0];
+                    
+                    numbers = {red: redNumbers, blue: blueNumber};
+                    
+                    // 红球排序
+                    redNumbers.sort((a, b) => a - b);
+                    
+                    resultHTML = `
+                        <div class="numbers">
+                            ${redNumbers.map(num => 
+                                `<div class="number-ball red-ball">${num.toString().padStart(2, '0')}</div>`
+                            ).join('')}
+                        </div>
+                        <div style="text-align: center; margin: 10px 0; font-size: 20px;">+</div>
+                        <div class="numbers">
+                            <div class="number-ball blue-ball">${blueNumber.toString().padStart(2, '0')}</div>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'fc3d': // 福彩3D
+                    gameName = '福彩3D';
+                    gameRules = '从000-999中随机选择一个3位数';
+                    
+                    // 生成3位数字 (000-999)
+                    let fc3dNumber = generateThreeDigit();
+                    numbers = fc3dNumber;
+                    
+                    resultHTML = `
+                        <div class="three-digit">${fc3dNumber}</div>
+                    `;
+                    break;
+            }
+            
+            // 显示结果
+            resultArea.innerHTML = resultHTML + `
+                <div class="game-info">
+                    <strong>${gameName}</strong><br>
+                    ${gameRules}<br>
+                    生成时间: ${new Date().toLocaleString()}
+                </div>
+            `;
+            
+            // 添加到历史记录
+            addToHistory(gameName, numbers, game);
+            
+            // 保存到本地存储
+            saveHistory();
+        }
+        
+        // 生成不重复的随机数字
+        function generateUniqueNumbers(min, max, count) {
+            if (count > (max - min + 1)) {
+                throw new Error('范围太小，无法生成指定数量的不重复数字');
+            }
+            
+            const numbers = new Set();
+            while (numbers.size < count) {
+                const num = Math.floor(Math.random() * (max - min + 1)) + min;
+                numbers.add(num);
+            }
+            
+            return Array.from(numbers);
+        }
+        
+        // 生成3位数字
+        function generateThreeDigit() {
+            const num = Math.floor(Math.random() * 1000);
+            return num.toString().padStart(3, '0');
+        }
+        
+        // 添加到历史记录
+        function addToHistory(gameName, numbers, gameType) {
+            const historyItem = {
+                id: Date.now(),
+                game: gameName,
+                numbers: numbers,
+                type: gameType,
+                time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+            };
+            
+            history.unshift(historyItem); // 添加到开头
+            
+            // 只保留最近10条记录
+            if (history.length > 10) {
+                history = history.slice(0, 10);
+            }
+            
+            updateHistoryDisplay();
+        }
+        
+        // 更新历史记录显示
+        function updateHistoryDisplay() {
+            if (history.length === 0) {
+                historyList.innerHTML = '<div class="history-item">暂无生成记录</div>';
+                return;
+            }
+            
+            historyList.innerHTML = history.map(item => {
+                let numberDisplay = '';
+                
+                if (item.type === 'dlt') {
+                    const frontStr = item.numbers.front.map(n => n.toString().padStart(2, '0')).join(' ');
+                    const backStr = item.numbers.back.map(n => n.toString().padStart(2, '0')).join(' ');
+                    numberDisplay = `前区: ${frontStr} | 后区: ${backStr}`;
+                } else if (item.type === 'ssq') {
+                    const redStr = item.numbers.red.map(n => n.toString().padStart(2, '0')).join(' ');
+                    const blueStr = item.numbers.blue.toString().padStart(2, '0');
+                    numberDisplay = `红球: ${redStr} | 蓝球: ${blueStr}`;
+                } else {
+                    numberDisplay = `号码: ${item.numbers}`;
+                }
+                
+                return `<div class="history-item">${item.game} - ${numberDisplay} (${item.time})</div>`;
+            }).join('');
+        }
+        
+        // 清空历史记录
+        function clearHistory() {
+            if (confirm('确定要清空所有历史记录吗？')) {
+                history = [];
+                updateHistoryDisplay();
+                localStorage.removeItem('lotteryHistory');
+            }
+        }
+        
+        // 保存历史记录到本地存储
+        function saveHistory() {
+            localStorage.setItem('lotteryHistory', JSON.stringify(history));
+        }
+        
+        // 从本地存储加载历史记录
+        function loadHistory() {
+            const savedHistory = localStorage.getItem('lotteryHistory');
+            if (savedHistory) {
+                try {
+                    history = JSON.parse(savedHistory);
+                    updateHistoryDisplay();
+                } catch (e) {
+                    console.error('加载历史记录失败:', e);
+                }
+            }
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>
